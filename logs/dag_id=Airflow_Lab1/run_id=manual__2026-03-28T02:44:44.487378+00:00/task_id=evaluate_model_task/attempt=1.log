@@ -1,0 +1,35 @@
+[2026-03-28T02:44:49.684+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-03-28T02:44:49.690+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: Airflow_Lab1.evaluate_model_task manual__2026-03-28T02:44:44.487378+00:00 [queued]>
+[2026-03-28T02:44:49.693+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: Airflow_Lab1.evaluate_model_task manual__2026-03-28T02:44:44.487378+00:00 [queued]>
+[2026-03-28T02:44:49.693+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-03-28T02:44:49.697+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): evaluate_model_task> on 2026-03-28 02:44:44.487378+00:00
+[2026-03-28T02:44:49.700+0000] {warnings.py:112} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=254) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-03-28T02:44:49.700+0000] {standard_task_runner.py:63} INFO - Started process 266 to run task
+[2026-03-28T02:44:49.701+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'Airflow_Lab1', 'evaluate_model_task', 'manual__2026-03-28T02:44:44.487378+00:00', '--job-id', '12', '--raw', '--subdir', 'DAGS_FOLDER/***.py', '--cfg-path', '/tmp/tmp0vfvybsn']
+[2026-03-28T02:44:49.702+0000] {standard_task_runner.py:91} INFO - Job 12: Subtask evaluate_model_task
+[2026-03-28T02:44:49.715+0000] {task_command.py:426} INFO - Running <TaskInstance: Airflow_Lab1.evaluate_model_task manual__2026-03-28T02:44:44.487378+00:00 [running]> on host 2a73dbe4f032
+[2026-03-28T02:44:49.743+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='your_name' AIRFLOW_CTX_DAG_ID='Airflow_Lab1' AIRFLOW_CTX_TASK_ID='evaluate_model_task' AIRFLOW_CTX_EXECUTION_DATE='2026-03-28T02:44:44.487378+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-03-28T02:44:44.487378+00:00'
+[2026-03-28T02:44:49.744+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-03-28T02:44:49.750+0000] {logging_mixin.py:188} INFO - Train accuracy: 1.0000
+[2026-03-28T02:44:49.750+0000] {logging_mixin.py:188} INFO - Test accuracy: 1.0000
+[2026-03-28T02:44:49.751+0000] {warnings.py:112} WARNING - /home/***/.local/lib/python3.12/site-packages/sklearn/ensemble/_base.py:174: UserWarning: Loky-backed parallel loops cannot be called in a multiprocessing, setting n_jobs=1
+  n_jobs = min(effective_n_jobs(n_jobs), n_estimators)
+
+[2026-03-28T02:44:49.758+0000] {logging_mixin.py:188} INFO -               precision    recall  f1-score   support
+
+           0     1.0000    1.0000    1.0000        15
+           1     1.0000    1.0000    1.0000        18
+           2     1.0000    1.0000    1.0000        12
+
+    accuracy                         1.0000        45
+   macro avg     1.0000    1.0000    1.0000        45
+weighted avg     1.0000    1.0000    1.0000        45
+[2026-03-28T02:44:49.758+0000] {logging_mixin.py:188} INFO - Holdout row 0 — true class: 0, predicted: 0
+[2026-03-28T02:44:49.758+0000] {python.py:237} INFO - Done. Returned value was: {'test_accuracy': 1.0, 'sample_true_class': 0, 'sample_predicted_class': 0}
+[2026-03-28T02:44:49.758+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-03-28T02:44:49.765+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=Airflow_Lab1, task_id=evaluate_model_task, run_id=manual__2026-03-28T02:44:44.487378+00:00, execution_date=20260328T024444, start_date=20260328T024449, end_date=20260328T024449
+[2026-03-28T02:44:49.798+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-03-28T02:44:49.804+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-03-28T02:44:49.804+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
